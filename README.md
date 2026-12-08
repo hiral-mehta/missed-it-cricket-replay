@@ -2,6 +2,8 @@
 
 **Instant replays for the moment you looked away.**
 
+**Vercel deployment:** [missed-it-cricket-replay.vercel.app](https://missed-it-cricket-replay.vercel.app/)
+
 Missed It is a second-screen companion concept for cricket fans who follow a match while doing something else. When the crowd reacts and you look up too late, tap **“What was that?!”** to catch up with an animated replay and a short explanation of why the moment matters to the chase.
 
 ## The idea
@@ -17,7 +19,7 @@ Missed It is designed to make catching up immediate and contextual:
 
 ## Prototype features
 
-This repository contains a single-page browser prototype in [`Missed It – instant replays for the moment you looked away.html`](./Missed%20It%20%E2%80%93%20instant%20replays%20for%20the%20moment%20you%20looked%20away.html).
+This repository contains the single-page browser app in [`index.html`](./index.html). Its Vercel deployment URL is [missed-it-cricket-replay.vercel.app](https://missed-it-cricket-replay.vercel.app/).
 
 - A scripted T20 chase between fictional teams: Harbor Hawks and Desert Kings.
 - A score, target, required runs and chase-progress bar that update as the demo plays.
@@ -34,15 +36,19 @@ The prototype does **not** connect to a real match or provide broadcast footage.
 No build step or package installation is required.
 
 1. Download or clone this repository.
-2. Open the HTML file in a modern browser.
+2. Open `index.html` in a modern browser.
    - In VS Code, you can open the file and use **Open with Live Server** if that extension is installed.
-   - Or open the HTML file directly from File Explorer.
+   - Or open `index.html` directly from File Explorer.
 3. Select **⏩ Fast** if you want to speed up the demo.
 4. Select **Start the live match**. Highlights appear as the scripted chase progresses.
 5. Select a highlight to watch its replay. Use the slider to scrub, **☆ Save** to bookmark it, or **What was that?!** to open the latest highlight.
 6. Use **I support** and **Show** to filter the feed.
 
 The “live match” button starts the local simulation; it does not fetch live scores or require an account.
+
+## Deployment
+
+The app is a static site for Vercel. It has no build step, backend, or package dependencies. If the GitHub repository is connected to the Vercel project, pushing a commit can trigger a new deployment.
 
 ## Product direction
 
