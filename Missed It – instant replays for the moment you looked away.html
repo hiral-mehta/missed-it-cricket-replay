@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Missed It – instant replays for the moment you looked away</title>
+<meta name="claude:search" content="Missed It is a second-screen cricket app for fans who don't watch a match continuously. A big 'What was that?!' button instantly replays the big moment you just missed as an animated ball-path card, and a live feed collects every six, four, wicket and run-out. AI scores each moment's excitement and writes why it mattered. Looks like a bold mobile sports app. Similar to instant replay, highlights reel, live match companion.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#15171c;--mut:#686d78;--line:#e3ded2;--acc:#e8432e;--gold:#f2b01e;--soft:#fbeae6;--grass:#e3efdc;--ln:#b8cfae;--pitch:#e8d9b5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1115;--card:#1a1d24;--ink:#f2f0ea;--mut:#9aa0ac;--line:#2a2e38;--acc:#ff6a52;--soft:#2b1c1a;--grass:#16241a;--ln:#2e4a34;--pitch:#4a4030}}
+:root[data-theme=dark]{--bg:#0f1115;--card:#1a1d24;--ink:#f2f0ea;--mut:#9aa0ac;--line:#2a2e38;--acc:#ff6a52;--soft:#2b1c1a;--grass:#16241a;--ln:#2e4a34;--pitch:#4a4030}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 'DM Sans',system-ui,sans-serif}
+.w{max-width:620px;margin:0 auto;padding:20px 18px 70px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.brandmark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--acc);color:#fff;font:800 15px 'Bricolage Grotesque'}
+.brandname{font:800 16px/1 'Bricolage Grotesque'}
+.brandname small{display:block;color:var(--mut);font:700 9px 'DM Sans';letter-spacing:.11em;margin-top:5px}
+.live{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 10px;color:var(--mut);font-size:10px;font-weight:700;letter-spacing:.08em}
+.live i{width:7px;height:7px;border-radius:50%;background:#48a868;box-shadow:0 0 0 3px color-mix(in srgb,#48a868 18%,transparent)}
+h1{font:800 clamp(34px,8vw,46px)/.98 'Bricolage Grotesque',system-ui,sans-serif;margin:0;letter-spacing:-1.6px}
+h1 span{color:var(--acc)}
+.sub{color:var(--mut);font-size:15px;max-width:430px;margin:11px 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:15px 16px}
+.scoreboard{overflow:hidden;position:relative}
+.match-top{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:10px;font-weight:700;letter-spacing:.1em}
+.match-top span{border:1px solid var(--line);border-radius:99px;padding:4px 8px;font-size:9px}
+.score-main{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:13px 0 12px}
+.team-name{display:block;color:var(--mut);font-size:10px;font-weight:700;letter-spacing:.08em}
+.score-number{display:block;font:800 32px/1.1 'Bricolage Grotesque';letter-spacing:-.7px;margin:3px 0}
+.target{font-size:12px;color:var(--mut)}
+.score-need{text-align:right}
+.score-need b{display:block;font:800 17px 'Bricolage Grotesque'}
+.score-need span{display:block;color:var(--mut);font-size:11px;margin-top:3px}
+.progress{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.progress span{display:block;height:100%;border-radius:inherit;background:var(--acc);transition:width .35s ease}
+.progress-labels{display:flex;justify-content:space-between;color:var(--mut);font-size:10px;margin-top:5px}
+.sc{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sc b{font:800 21px 'Bricolage Grotesque',sans-serif}.sc span{color:var(--mut);font-size:13px}
+.hero{display:block;width:100%;margin:18px 0 14px;border:0;border-radius:22px;padding:22px 16px;background:var(--acc);color:#fff;cursor:pointer;text-align:center;position:relative;font-family:inherit;box-shadow:0 8px 0 color-mix(in srgb,var(--acc) 55%,#000);transition:transform .15s,box-shadow .15s}
+.hero:active{transform:translateY(5px);box-shadow:0 3px 0 color-mix(in srgb,var(--acc) 55%,#000)}
+.hero b{font:800 30px/1 'Bricolage Grotesque',sans-serif;display:block}
+.hero small{display:block;margin-top:6px;font-size:13px;opacity:.9}
+.hero .nw{position:absolute;top:-8px;right:14px;background:var(--gold);color:#111;font:800 11px 'DM Sans';letter-spacing:.08em;padding:4px 9px;border-radius:99px;display:none}
+.hero.fresh .nw{display:block;animation:b 1s infinite}
+.hero.shake{animation:sh .4s}
+@keyframes b{50%{transform:scale(1.12)}}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.lb{font-size:11px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.07em;width:100%;margin-bottom:-3px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 13px;font:500 14px 'DM Sans';cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.go{background:var(--ink);color:var(--bg);border:0;border-radius:14px;padding:12px 16px;font:700 15px 'DM Sans';cursor:pointer;flex:1}
+.go.g{background:var(--card);color:var(--ink);border:1px solid var(--line);flex:0 0 auto}
+.context{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);background:var(--card);border-radius:15px;padding:12px 13px;margin:16px 0}
+.context .spark{flex:0 0 auto;color:var(--acc);font-size:17px;line-height:1.2}
+.context b{display:block;font:700 13px 'Bricolage Grotesque';margin-bottom:2px}
+.context p{margin:0;color:var(--mut);font-size:12px;line-height:1.45}
+.feed-head{display:flex;justify-content:space-between;align-items:center;margin:20px 0 8px}
+.feed-head h2{font:800 20px 'Bricolage Grotesque';margin:0;letter-spacing:-.3px}
+.count{color:var(--mut);font-size:11px;font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+li.m{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;gap:12px;cursor:pointer;animation:in .4s;text-align:left}
+li.m.mine{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+@keyframes in{from{opacity:0;transform:translateY(-10px) scale(.97)}}
+svg.mf{width:84px;height:84px;flex:0 0 84px;border-radius:12px}
+.mb{flex:1;min-width:0}
+.tp{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mut);font-weight:700;flex-wrap:wrap}
+.k{background:var(--soft);color:var(--acc);padding:2px 8px;border-radius:99px;letter-spacing:.04em}
+.ex{margin-left:auto;font:800 15px 'Bricolage Grotesque';color:var(--ink)}
+.cp{margin:5px 0 0;font-weight:500;font-size:15px}
+.ai{font-size:11px;color:var(--mut)}
+.empty{color:var(--mut);text-align:center;padding:28px 8px;font-size:14px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.ov.on{display:flex}
+.sh{background:var(--bg);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px));animation:up .3s;max-height:94vh;overflow:auto}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sh .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sh .hd b{font:800 20px 'Bricolage Grotesque'}
+.x{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;width:38px;height:38px;font-size:18px;cursor:pointer}
+svg.ff{width:100%;max-width:340px;display:block;margin:0 auto;border-radius:20px}
+.cap{font:700 19px/1.25 'Bricolage Grotesque';margin:12px 0 4px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.meta i{font-style:normal;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 9px}
+.ctl{display:flex;gap:10px;align-items:center;margin-top:12px}
+.ctl input{flex:1;accent-color:var(--acc);height:28px}
+.note{font-size:12px;color:var(--mut);margin-top:18px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(min-width:700px){.w{padding-top:28px}.top{margin-bottom:34px}.context{padding:14px 16px}}
+</style></head>
+<body><div class="w">
+<header class="top">
+  <a class="brand" href="#" aria-label="Missed It home"><span class="brandmark">MI</span><span class="brandname">Missed It<small>YOUR SECOND-SCREEN COMPANION</small></span></a>
+  <span class="live"><i></i> LIVE DEMO</span>
+</header>
+<h1>The match moves.<br><span>Catch the moment.</span></h1>
+<p class="sub">Looked away during the big play? Get the ball-by-ball replay and the context that makes it matter.</p>
+
+<section class="card scoreboard" aria-label="Harbor Hawks chase situation">
+  <div class="match-top"><span>SECOND INNINGS</span><span>FICTIONAL T20</span></div>
+  <div class="score-main">
+    <div><span class="team-name">HARBOR HAWKS</span><strong class="score-number" id="score">115/5</strong><span class="target">Target 154</span></div>
+    <div class="score-need"><b id="need">39 needed off 30</b><span id="rrr">7.80 required · 5 wickets down</span></div>
+  </div>
+  <div class="progress" role="progressbar" aria-label="Chase progress" aria-valuemin="0" aria-valuemax="154" aria-valuenow="115"><span id="bar" style="width:74.7%"></span></div>
+  <div class="progress-labels"><span>Chase progress</span><span>154 to win</span></div>
+</section>
+<button class="hero" id="hero"><i class="nw">NEW</i><b>😮 What was that?!</b><small>Heard a scream? Tap to see what you just missed.</small></button>
+
+<div class="row"><button class="go" id="play">▶ Start the live match</button><button class="go g" id="ff" aria-pressed="false">⏩ Fast</button></div>
+<aside class="context"><span class="spark">✦</span><div><b>Replay the moment, understand the stakes</b><p>Follow the ball path, crowd reaction and changing chase equation. Tap any highlight to replay it.</p></div></aside>
+<div class="row"><span class="lb">I support</span>
+<button class="chip" data-g="fan" data-v="hawks" aria-pressed="true">Harbor Hawks</button>
+<button class="chip" data-g="fan" data-v="kings" aria-pressed="false">Desert Kings</button></div>
+<div class="row"><span class="lb">Show</span>
+<button class="chip" data-g="flt" data-v="all" aria-pressed="true">All moments</button>
+<button class="chip" data-g="flt" data-v="mine" aria-pressed="false">For my team</button>
+<button class="chip" data-g="flt" data-v="saved" aria-pressed="false">★ Saved</button></div>
+
+<div class="feed-head"><h2>Big moments</h2><span class="count" id="count">0 highlights</span></div>
+<ul id="feed" aria-live="polite"><li class="empty">Start the demo to follow a fictional chase. Sixes, fours and wickets appear here with a replay.</li></ul>
+<p class="note">Demo match between fictional teams. Replays animate ball-by-ball data, not broadcast footage. Captions explain the match context; AI enhancement appears only when available.</p>
+</div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Replay"><div class="sh">
+<div class="hd"><b id="st">Replay</b><button class="x" id="cl" aria-label="Close">✕</button></div>
+<div id="fld"></div><div class="cap" id="cap"></div><div class="meta" id="meta"></div>
+<div class="ctl"><button class="go g" id="rp" aria-label="Play or pause">⏸</button><input type="range" id="sl" min="0" max="1000" value="0" aria-label="Scrub replay"><button class="go g" id="sv" aria-pressed="false">☆ Save</button></div>
+</div></div>
+
+<script>
+// [over, batter, kind, angle, dist, crowd, text, need, ballsLeft, wickets]
+const B=[
+["15.2","Rahim","6",-35,1.12,70,"Rahim lofts it over long-on",33,28,5],
+["16.1","Rahim","d",0,.1,30,"Yorker, no run",33,23,5],
+["16.4","Rahim","4",50,1,62,"Edged past slip",29,20,5],
+["17.1","Rahim","W",-60,.95,90,"Caught at deep midwicket",29,17,6],
+["17.4","Dev","1",20,.4,35,"Single to cover",28,14,6],
+["17.6","Dev","2",-10,.55,45,"Two hard-run runs",26,12,6],
+["18.2","Dev","6",5,1.15,88,"Helicopter shot over midwicket",20,10,6],
+["18.5","Dev","4",30,1,72,"Cracked through the covers",16,7,6],
+["18.6","Dev","R",-5,.7,95,"Run out by a direct hit",16,6,7],
+["19.2","Zaki","4",-45,1,80,"Slashed to the fence",12,4,7],
+["19.4","Zaki","4",70,1,90,"Fine of third man",8,2,7],
+["19.5","Zaki","6",0,1.2,98,"Straight over the bowler",2,1,7],
+["19.6","Zaki","4",-20,1,100,"Four! The Hawks win!",0,0,7]
+].map(a=>({o:a[0],bt:a[1],k:a[2],a:a[3],d:a[4],c:a[5],t:a[6],need:a[7],b:a[8],w:a[9]}));
+const $=id=>document.getElementById(id),C=150,R=125,big=k=>'46WR'.includes(k),bnd=k=>k==='4'||k==='6';
+let idx=-1,timer=null,fast=false,fan='hawks',flt='all',M=[],saved=new Set(),cur=null,p=0,raf=0,sampleP=null,seen=0;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const KN={'6':'SIX','4':'FOUR',W:'WICKET',R:'RUN OUT'};
+const good=m=>bnd(m.balls[0].k)?'hawks':'kings';
+function getS(){return sampleP||(sampleP=(window.claude&&claude.use?claude.use('sample').catch(()=>null):Promise.resolve(null)))}
+function land(b){const r=b.a*Math.PI/180,d=b.d*R;return[C+Math.sin(r)*d,C-Math.cos(r)*d]}
+function pos(b,t){const[x,y]=land(b),cx=(C+x)/2-(y-C)*.18,cy=(C+y)/2+(x-C)*.18,u=1-t;return[u*u*C+2*u*t*cx+t*t*x,u*u*C+2*u*t*cy+t*t*y]}
+function col(k){return k==='6'?'#f2b01e':k==='4'?'var(--acc)':(k==='W'||k==='R')?'#c0392b':'var(--mut)'}
+function field(m,p,mini){
+  let s=`<svg viewBox="0 0 300 300" class="${mini?'mf':'ff'}" role="img" aria-label="Map of where the ball went"><rect width="300" height="300" fill="var(--grass)"/><circle cx="150" cy="150" r="${R}" fill="none" stroke="var(--ln)" stroke-width="2.5"/><circle cx="150" cy="150" r="62" fill="none" stroke="var(--ln)" stroke-dasharray="4 5"/><rect x="144" y="126" width="12" height="48" rx="2" fill="var(--pitch)"/>`;
+  m.balls.forEach((b,i)=>{
+    if(!mini&&p<=i)return;
+    const t=mini?1:Math.min(1,(p-i)*1.3),pts=[];
+    for(let j=0;j<=24;j++)pts.push(pos(b,t*j/24).map(v=>v.toFixed(1)).join(','));
+    const c=col(b.k);
+    s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${c}" stroke-width="${mini?4:3.5}" stroke-linecap="round" opacity="${t<1?1:.55}"/>`;
+    const[x,y]=pos(b,t);
+    if(t<1)s+=`<circle cx="${x}" cy="${y}" r="${5+(b.k==='6'?8*Math.sin(Math.PI*t):0)}" fill="#fff" stroke="${c}" stroke-width="3"/>`;
+    else if(!mini||m.balls.length<3){
+      const lab=b.k==='W'?'OUT':b.k==='R'?'RUN OUT':b.k==='6'?'SIX':'4';
+      if(b.k==='W'||b.k==='R')s+=`<circle cx="${x}" cy="${y}" r="7" fill="#c0392b"/>`;
+      if(!mini)s+=`<text x="${Math.max(24,Math.min(276,x))}" y="${Math.max(18,y-12)}" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="15" fill="${c}">${lab}</text>`;
+    }
+  });
+  return s+'</svg>';
+}
+function score(m){
+  let w=Math.max(...m.balls.map(b=>({6:52,4:38,W:62,R:72})[b.k])),last=m.balls[m.balls.length-1];
+  const rr=last.b?last.need/(last.b/6):0,pr=last.b?Math.min(20,Math.max(0,(rr-6)*3)):20;
+  const cr=m.balls.reduce((a,b)=>a+b.c,0)/m.balls.length;
+  return Math.min(100,Math.round(w+8*(m.balls.length-1)+pr+cr*.2));
+}
+function fallback(m){
+  const l=m.balls[m.balls.length-1],n=m.balls.length;
+  if(l.need===0)return `Hawks reach the target with ${l.k==='6'?'a six':l.k==='4'?'a boundary':'the winning runs'}`;
+  if(n>1)return `${n} boundaries in a row, ${l.need} needed off ${l.b}`;
+  if(l.k==='W')return `Wicket! ${l.bt} falls; ${l.need} still needed off ${l.b}`;
+  if(l.k==='R')return `Run out! ${l.need} needed off ${l.b}, ${l.w} wickets down`;
+  return `${l.k==='6'?'Six':l.k==='4'?'Four':'Big moment'} by ${l.bt}; ${l.need} needed off ${l.b}`;
+}
+async function enrich(m){
+  const v=++m.v,s=await getS();if(!s)return;
+  const ev=m.balls.map(b=>`over ${b.o}: ${b.bt}, ${b.t} (${KN[b.k]||b.k}), crowd noise ${b.c}/100, then ${b.need} needed off ${b.b} balls, ${b.w} wickets down`).join('\n');
+  const q=`T20 cricket chase: Harbor Hawks need to chase 154 against Desert Kings. A fan looked away and missed this moment:\n${ev}\nReturn JSON only: {"caption": string, "importance": number}. caption = max 14 words, plain and exciting, saying WHY the moment mattered to the chase (use the numbers). importance = 0-100, how unmissable it was for the match outcome.`;
+  try{
+    const r=await s.json(q,{modelTier:'quick',cache:false});
+    if(v!==m.v)return;
+    if(r&&r.caption){m.cap=String(r.caption).slice(0,120);m.sc=Math.round((m.sc+Math.min(100,Math.max(0,+r.importance||m.sc)))/2);m.ai=true;draw();if(cur===m)openSheet(m,true)}
+  }catch(e){if(e&&e.code==='not_granted')sampleP=Promise.resolve(null)}
+}
+function ball(b){
+  idx++;const x=B[idx];
+  const scoreVal=Math.max(0,154-x.need),progress=Math.min(100,scoreVal/154*100),rrr=x.b?x.need/x.b*6:0;
+  $('score').textContent=x.need?scoreVal+'/'+x.w:'WON';
+  $('need').textContent=x.need?`${x.need} needed off ${x.b}`:'Target reached!';
+  $('rrr').textContent=x.need?`${rrr.toFixed(2)} required · ${x.w} wickets down`:`Hawks win · ${x.w} wickets down`;
+  $('bar').style.width=progress+'%';$('bar').parentElement.setAttribute('aria-valuenow',scoreVal);
+  if(!big(x.k)){return}
+  const L=M[0],lb=L&&L.balls[L.balls.length-1];
+  if(L&&bnd(x.k)&&bnd(L.balls[0].k)&&L.balls.every(b=>bnd(b.k))&&lb.b-x.b<=2){L.balls.push(x)}
+  else M.unshift({id:Math.random(),balls:[x],at:Date.now(),v:0,ai:false,sc:0,cap:''});
+  const m=M[0];m.sc=score(m);m.cap=fallback(m);m.ai=false;m.at=Date.now();
+  if(m.sc>=60)$('hero').classList.add('fresh');
+  draw();enrich(m);
+}
+function ago(t){const s=Math.round((Date.now()-t)/1000);return s<5?'just now':s<60?s+'s ago':Math.round(s/60)+'m ago'}
+function draw(){
+  const f=$('feed');f.innerHTML='';
+  $('count').textContent=M.length+' highlight'+(M.length===1?'':'s');
+  const L=M.filter(m=>flt==='mine'?good(m)===fan:flt==='saved'?saved.has(m.id):true);
+  if(!L.length){f.innerHTML='<li class="empty">'+(M.length?'Nothing here yet.':'Nothing yet. Start the match and big moments will drop here as they happen.')+'</li>';return}
+  L.forEach(m=>{
+    const li=document.createElement('li');li.className='m'+(good(m)===fan?' mine':'');li.tabIndex=0;
+    const tag=m.balls.length>1?`${m.balls.length}-BALL STREAK`:KN[m.balls[0].k];
+    li.innerHTML=field(m,m.balls.length,true)+'<div class="mb"><div class="tp"><span class="k"></span><span class="o"></span><span class="ex"></span></div><p class="cp"></p><span class="ai"></span></div>';
+    li.querySelector('.k').textContent=tag;
+    li.querySelector('.o').textContent='Over '+m.balls[0].o+(m.balls.length>1?'–'+m.balls[m.balls.length-1].o:'')+' · '+ago(m.at);
+    li.querySelector('.ex').textContent='🔥 '+m.sc;
+    li.querySelector('.cp').textContent=m.cap;
+    li.querySelector('.ai').textContent=(saved.has(m.id)?'★ Saved · ':'')+(m.ai?'✨ Caption by Claude':'Auto caption');
+    li.onclick=()=>openSheet(m);li.onkeydown=e=>{if(e.key==='Enter')openSheet(m)};
+    f.appendChild(li);
+  });
+}
+function openSheet(m,keep){
+  cur=m;$('ov').classList.add('on');
+  $('st').textContent=m.balls.length>1?'Streak replay':KN[m.balls[0].k]+' replay';
+  $('cap').textContent=m.cap;
+  const l=m.balls[m.balls.length-1],mt=$('meta');mt.innerHTML='';
+  [`🔥 Excitement ${m.sc}`,`🔊 Crowd roar ${Math.max(...m.balls.map(b=>b.c))}`,m.balls.map(b=>b.bt).filter((v,i,a)=>a.indexOf(v)===i).join(', '),l.need?`${l.need} off ${l.b} after`:'Match won'].forEach(t=>{const i=document.createElement('i');i.textContent=t;mt.appendChild(i)});
+  $('sv').textContent=saved.has(m.id)?'★ Saved':'☆ Save';
+  if(!keep){$('hero').classList.remove('fresh');p=reduce?m.balls.length:0;play(!reduce)}
+  $('fld').innerHTML=field(m,p,false);
+}
+let playing=false,last=0;
+function play(on){playing=on;$('rp').textContent=on?'⏸':'↻';cancelAnimationFrame(raf);if(on){last=performance.now();if(p>=cur.balls.length)p=0;raf=requestAnimationFrame(tick)}}
+function tick(t){
+  const n=cur.balls.length;p+=(t-last)/1700;last=t;
+  if(p>=n){p=n;play(false)}
+  $('fld').innerHTML=field(cur,p,false);$('sl').value=Math.round(p/n*1000);
+  if(playing)raf=requestAnimationFrame(tick);
+}
+$('rp').onclick=()=>play(!playing);
+$('sl').oninput=e=>{play(false);p=e.target.value/1000*cur.balls.length;$('fld').innerHTML=field(cur,p,false)};
+$('sv').onclick=()=>{saved.has(cur.id)?saved.delete(cur.id):saved.add(cur.id);$('sv').textContent=saved.has(cur.id)?'★ Saved':'☆ Save';draw()};
+const close=()=>{play(false);$('ov').classList.remove('on')};
+$('cl').onclick=close;$('ov').onclick=e=>{if(e.target===$('ov'))close()};document.onkeydown=e=>{if(e.key==='Escape')close()};
+$('hero').onclick=()=>{
+  if(!M.length){const h=$('hero');h.classList.remove('shake');void h.offsetWidth;h.classList.add('shake');$('hero').querySelector('small').textContent='Nothing big has happened yet. You haven’t missed anything.';return}
+  $('hero').querySelector('small').textContent='Heard a scream? Tap to see what you just missed.';openSheet(M[0]);
+};
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+  const g=c.dataset.g;document.querySelectorAll(`.chip[data-g=${g}]`).forEach(x=>x.setAttribute('aria-pressed',x===c));
+  if(g==='fan')fan=c.dataset.v;else flt=c.dataset.v;draw()});
+function every(){return fast?700:2600}
+function start(){clearInterval(timer);timer=setInterval(()=>{if(idx<B.length-1)ball();else stop()},every())}
+function stop(){clearInterval(timer);timer=null;$('play').textContent=idx>=B.length-1?'↻ Replay the match':'▶ Resume'}
+$('play').onclick=()=>{
+  if(timer){stop();return}
+  if(idx>=B.length-1){idx=-1;M=[];$('hero').classList.remove('fresh');draw()}
+  $('play').textContent='⏸ Pause';ball();start();
+};
+$('ff').onclick=()=>{fast=!fast;$('ff').setAttribute('aria-pressed',fast);$('ff').textContent=fast?'⏩ Fast: on':'⏩ Fast';if(timer)start()};
+setInterval(()=>{if(M.length&&!$('ov').classList.contains('on'))draw()},15000);
+</script></body></html>
